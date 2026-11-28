@@ -8,7 +8,7 @@ static int ft_sqrt(int nb)
     return i;
 }
 
-void total_numbers(t_stack *head , int *total)
+static void total_numbers(t_stack *head , int *total)
 {
     *total = 0;
     while (head)

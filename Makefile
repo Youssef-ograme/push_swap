@@ -34,8 +34,10 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/strategies/Algo_simple/simple.c \
 		$(SRCF)/strategies/Algo_medium/check_index.c \
 		$(SRCF)/strategies/Algo_medium/from_A_to_B.c \
-		$(SRCF)/strategies/Algo_medium/from_B_to_A.c \
+		$(SRCF)/strategies/Algo_medium/medium.c\
 		$(SRCF)/strategies/Algo_medium/ft_sqrt_swap.c \
+		$(SRCF)/strategies/Algo_complex/complex.c \
+		$(SRCF)/strategies/Algo_complex/helper_complex.c\
 		$(SRCF)/create_nodes/ft_lstadd_back.c \
 		$(SRCF)/create_nodes/ft_lstnew.c \
 		$(SRCF)/create_nodes/ft_lstlast.c \

@@ -79,9 +79,14 @@ static void base_algo (t_stack **s_a , t_stack **s_b)
         temp--;
     }
 }
-void simple_algo (t_stack **list)
+void Algo_simple (t_stack **s_a)
 {
-   base_algo(list , NULL);
+    t_stack *s_b;
+
+	s_b = NULL;
+	if (!s_a || !*s_a)
+		return ;
+    base_algo(s_a , s_b);
 }
 // #include <stdio.h>
 // int main()

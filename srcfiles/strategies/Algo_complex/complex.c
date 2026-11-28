@@ -1,73 +1,37 @@
 #include <stdio.h>
 #include "hedear.h"
-static void geve_index(stack **s_a)
+static void push_b (t_stack **s_a , t_stack **s_b , int *x)
 {
-	int index;
-	stack *node1;
-	stack *node2;
-	node1 = (*s_a);
-	while(node1)
-	{
-		index = 0;
-		node2 = (*s_a);
-		while(node2)
-		{
-			if(node1 -> nb > node2 -> nb)
-				index++;
-			node2 = node2 -> next;
-		}
-		node1 -> index = index;
-		node1 = node1 -> next;
-	}
+	pb(s_a , s_b);
+	ft_putstr("pb\n");
+	(*x)++;
 }
- 
-static int great_index(stack *s_a)
-{
-	int max;
-	stack *node1;
 
-	max = s_a -> index;
-	node1 =  s_a;
-	while (node1)
-	{
- 		if(max < node1 -> index)	
-			max = node1 -> index;
-		node1 = node1-> next;
-	}
-	return max;
-}
-static int decimal_to_b(int nb)
+static void rotate_a (t_stack **s_a)
 {
-	int res;
-	res = 0;
-	while(nb > 0)
-	{
-		res = res  * 10 + (nb % 2);
-		nb = nb / 2;
-	}
-	return res;
+	ra(s_a);
+	ft_putstr("ra\n");
 }
-static int call_f(int res)
+
+static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x)
+{
+	while(*x > 0)
+	{
+		pa(s_a , s_b);
+		ft_putstr("pa\n");
+		(*x)--;
+	}
+}
+static void base_radix (t_stack **s_a , t_stack **s_b)
 {
 	int call;
-	call = 0;
-	while(res > 9)
-	{
-		call++;
-		res /=10;
-	}
-	return call + 1;
-}
-void radix_sort(stack **s_a , stack **s_b)
-{
-	geve_index(s_a);
-	int call;
-	call = call_f(decimal_to_b((great_index((*s_a)))));
-	 
 	int i;
 	int j;
 	int x;
 	int size;
+
+	geve_index(s_a);
+	call = call_f(decimal_to_b((great_index((*s_a)))));
 	size = count_nodes(*s_a);
 	i = 0;
 	while(i < call)
@@ -75,29 +39,23 @@ void radix_sort(stack **s_a , stack **s_b)
 		x = 0;
 		j = 0;
 		while(j < size)
-		{
-			int nb;
-			nb = (*s_a) -> index; 
-			 
-			if(((nb >> i) & 1) == 0)
-			{
-				pb(s_a , s_b);
-				x++;
-				ft_putstr("pb\n");
-			}
+		{	 
+			if(((((*s_a) -> index) >> i) & 1) == 0)
+				push_b(s_a , s_b , &x);
 			else
-			{
-				ra(s_a);
-				ft_putstr("ra\n");
-			}
+				rotate_a(s_a);
 			j++;
 		}
-		while(x > 0)
-		{
-			pa(s_a , s_b);
-			x--;
-		}
+		while_push_p2(s_a,s_b,&x);
 		i++;
 	}
-	
+}
+
+void radix_sort(t_stack **s_a)
+{
+	t_stack **s_b;
+    s_b = NULL;
+    if (!s_a || !*s_a)
+        return ;
+	base_radix(s_a, s_b);
 }

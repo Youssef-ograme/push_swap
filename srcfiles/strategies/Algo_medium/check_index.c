@@ -53,27 +53,3 @@ t_stack *add_rank (t_stack *list)
     }
     return new_nodes;
 }
-
-// #include <stdio.h>
-// void print_nodes(t_stack *head)
-// {
-//     while (head)
-//     {
-//         printf ("nb : %d index: %d\n",head -> nb , head -> index);
-//         head = head -> next;
-//     }
-// }
-// int main ()
-// {
-//     t_stack a = {5, NULL};
-//     t_stack b = {2, NULL};
-//     t_stack c = {8, NULL};
-//     t_stack d = {1, NULL};
-
-//     a.next = &b;
-//     b.next = &c;
-//     c.next = &d;
-//     t_stack *res = add_rank(&a);
-//     print_nodes(res);    
-//     return (0);
-// }
