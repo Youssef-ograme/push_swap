@@ -6,6 +6,8 @@
  
 int main(int argc , char **argv)
 {
+    t_oper operations;
+    operations = (t_oper){0};
     if(argc == 1)
         return 0;
     if(check(argc , argv) == -1 || check_dup(argc , argv) == -1)
@@ -13,7 +15,7 @@ int main(int argc , char **argv)
         write(2,"Error\n",6);
         return 0;
     }
-    check_algo_with_disorder(argc , argv);
+    check_arguments(argc , argv , operations);
     return 0;
 }
 

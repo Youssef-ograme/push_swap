@@ -30,7 +30,9 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/helper/sort_two.c \
 		$(SRCF)/helper/is_sorted.c \
 		$(SRCF)/helper/ft_putstr.c \
-		$(SRCF)/helper/the_base.c \
+		$(SRCF)/helper/check_flages.c \
+		$(SRCF)/helper/ft_strcmp.c \
+		$(SRCF)/helper/print_bansh.c \
 		$(SRCF)/strategies/Algo_simple/simple.c \
 		$(SRCF)/strategies/Algo_medium/check_index.c \
 		$(SRCF)/strategies/Algo_medium/from_A_to_B.c \
@@ -42,7 +44,7 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/create_nodes/ft_lstnew.c \
 		$(SRCF)/create_nodes/ft_lstlast.c \
 		$(SRCF)/create_nodes/return_nodes.c \
-		$(SRCF)/main.c
+		$(SRCF)/push_swap.c
 		 
 
 

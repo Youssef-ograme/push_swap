@@ -1,13 +1,13 @@
 #include "hedear.h"
-static void swap_h(t_stack **head)
+static void swap_h(t_stack **head , t_oper operations)
 {
     rra(head);
-    ft_putstr("rra\n");
+    count_operations_and_print("rra",operations);
     sa(head);
-    ft_putstr("sa\n");
+    count_operations_and_print("sa",operations);
 }
 
-void sort_three(t_stack **head)
+void sort_three(t_stack **head, t_oper operations)
 {
     t_stack *start;
     t_stack *second;
@@ -19,21 +19,21 @@ void sort_three(t_stack **head)
     if(is_sorted(*head) == 1)
         return ;
     if(start == min)
-        swap_h(head);
+        swap_h(head,operations);
     else 
     {
         if(second == min)
         {
             ra(head);
-            ft_putstr("ra\n");
+            count_operations_and_print("ra",operations);
         }
         else
         {
             rra(head);
-            ft_putstr("rra\n");
+            count_operations_and_print("rra",operations);
         }
         if(is_sorted((*head) -> next) == 0)
-            swap_h(head);
+            swap_h(head,operations);
     }
 }
 

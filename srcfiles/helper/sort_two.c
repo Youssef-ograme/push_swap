@@ -1,5 +1,5 @@
 #include "hedear.h"
-void  sort_two(t_stack **head)
+void  sort_two(t_stack **head , t_oper operations)
 {
     t_stack *start;
     t_stack *min;
@@ -11,6 +11,6 @@ void  sort_two(t_stack **head)
     if(start != min)
     {
         sa(head);
-        ft_putstr("sa\n");
+        count_operations_and_print("sa",operations);
     }
 }

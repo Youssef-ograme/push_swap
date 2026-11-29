@@ -7,13 +7,13 @@ static void	chunk_update(int *max, int *push, int som, int total)
 	if (total - 1 - *max < som)
 		*max = total - 1;
 }
-static void rotate_a (t_stack **s_a)
+static void rotate_a (t_stack **s_a, t_oper operations)
 {
 	ra(s_a);
-	ft_putstr("ra\n");
+	count_operations_and_print("ra",operations);
 }
 
-t_stack	*res_from_stack_B(t_stack *list, t_stack *stack_b , int *tt)
+t_stack	*res_from_stack_B(t_stack *list, t_stack **stack_b , int *tt , t_oper operations)
 {
 	t_stack	*stack_a;
 	int		som;
@@ -30,15 +30,15 @@ t_stack	*res_from_stack_B(t_stack *list, t_stack *stack_b , int *tt)
 	{
 		if (stack_a->index <= max)
 		{
-			pb(&stack_a, &stack_b);
-			ft_putstr("pb\n");
+			pb(&stack_a, stack_b);
+			count_operations_and_print("pb",operations);
 			push++;
 		}
 		else
-			rotate_a(&stack_a);
+			rotate_a(&stack_a,operations);
 		if (push == som)
 			chunk_update(&max, &push, som, total);
 	}
-	return (stack_b);
+	return (*stack_b);
 }
 

@@ -1,28 +1,29 @@
 #include <stdio.h>
 #include "hedear.h"
-static void push_b (t_stack **s_a , t_stack **s_b , int *x)
+static void push_b (t_stack **s_a , t_stack **s_b , int *x , t_oper operations)
 {
 	pb(s_a , s_b);
-	ft_putstr("pb\n");
+		count_operations_and_print("pb",operations);
 	(*x)++;
 }
 
-static void rotate_a (t_stack **s_a)
+static void rotate_a (t_stack **s_a,t_oper operations)
 {
 	ra(s_a);
-	ft_putstr("ra\n");
+	count_operations_and_print("ra",operations);
 }
 
-static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x)
+static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x,t_oper operations)
 {
 	while(*x > 0)
 	{
 		pa(s_a , s_b);
-		ft_putstr("pa\n");
+		count_operations_and_print("pa",operations);
 		(*x)--;
 	}
 }
-static void base_radix (t_stack **s_a , t_stack **s_b)
+
+void Algo_complex (t_stack **s_a , t_stack **s_b,t_oper operations)
 {
 	int call;
 	int i;
@@ -41,21 +42,13 @@ static void base_radix (t_stack **s_a , t_stack **s_b)
 		while(j < size)
 		{	 
 			if(((((*s_a) -> index) >> i) & 1) == 0)
-				push_b(s_a , s_b , &x);
+				push_b(s_a , s_b , &x,operations);
 			else
-				rotate_a(s_a);
+				rotate_a(s_a,operations);
 			j++;
 		}
-		while_push_p2(s_a,s_b,&x);
+		while_push_p2(s_a,s_b,&x,operations);
 		i++;
 	}
 }
 
-void radix_sort(t_stack **s_a)
-{
-	t_stack **s_b;
-    s_b = NULL;
-    if (!s_a || !*s_a)
-        return ;
-	base_radix(s_a, s_b);
-}

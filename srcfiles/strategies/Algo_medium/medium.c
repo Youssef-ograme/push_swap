@@ -10,7 +10,7 @@ static int find_pose(t_stack *list , int target)
     }
     return pose;
 }
-static void bring_to_top(t_stack **b, int pose, int size)
+static void bring_to_top(t_stack **b, int pose, int size , t_oper operations)
 {
     int i;
     i = 0;
@@ -18,13 +18,13 @@ static void bring_to_top(t_stack **b, int pose, int size)
         while (i++ < pose)
         {
             rb(b);
-            ft_putstr("rb\n");
+            count_operations_and_print("rb",operations);
         }
     else
         while (i++ < size - pose)
         {
             rrb(b);
-            ft_putstr("rrb\n");
+            count_operations_and_print("rrb",operations);
         }
 }
 
@@ -41,7 +41,7 @@ static void add_finish (t_stack **head , t_stack *stack_a)
 	}
 }
 
-static void base_Algo(t_stack **s_a , t_stack **s_b)
+void Algo_medium(t_stack **s_a , t_stack **s_b, t_oper operations)
 {
     t_stack *res_b;   
     t_stack *stack_a = NULL;
@@ -49,26 +49,17 @@ static void base_Algo(t_stack **s_a , t_stack **s_b)
     int pose;
     int size;
 
-    res_b = res_from_stack_B(*s_a,s_b,&total);
+    res_b = res_from_stack_B(*s_a,s_b,&total,operations);
     size = total;
     total -= 1;
     while (total >= 0)
     {
         pose = find_pose(res_b , total);
-        bring_to_top(&res_b ,pose ,size);
+        bring_to_top(&res_b ,pose ,size, operations);
         pa(&stack_a ,&res_b);
-        ft_putstr("pa\n");
+        count_operations_and_print("pa",operations);
         total--;
         size--;
     }
 	add_finish(s_a , stack_a);
-}
-
-void Algo_medium(t_stack **s_a)
-{
-    t_stack **s_b;
-    s_b = NULL;
-    if (!s_a || !*s_a)
-        return ;
-    base_Algo(s_a, s_b);
 }
