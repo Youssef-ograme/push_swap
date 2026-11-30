@@ -1,5 +1,5 @@
 #include "hedear.h"
-float compute_disorder (t_stack *S_a)
+float compute_disorder(t_stack *S_a)
 {
     float mistakes;
     float total_pairs;

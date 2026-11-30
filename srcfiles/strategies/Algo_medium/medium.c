@@ -10,7 +10,7 @@ static int find_pose(t_stack *list , int target)
     }
     return pose;
 }
-static void bring_to_top(t_stack **b, int pose, int size , t_oper operations)
+static void bring_to_top(t_stack **b, int pose, int size , t_oper *operations)
 {
     int i;
     i = 0;
@@ -28,38 +28,23 @@ static void bring_to_top(t_stack **b, int pose, int size , t_oper operations)
         }
 }
 
-static void add_finish (t_stack **head , t_stack *stack_a)
-{
-	t_stack *new;
-	new = *head;
-
-	while (new && stack_a)
-	{
-		new -> nb = stack_a ->nb;
-		new = new -> next;
-		stack_a = stack_a -> next;
-	}
-}
-
-void Algo_medium(t_stack **s_a , t_stack **s_b, t_oper operations)
-{
-    t_stack *res_b;   
-    t_stack *stack_a = NULL;
+void Algo_medium(t_stack **s_a , t_stack **s_b, t_oper *operations)
+{ 
     int total;
     int pose;
     int size;
 
-    res_b = res_from_stack_B(*s_a,s_b,&total,operations);
+    res_from_stack_B(s_a,s_b,&total,operations);
     size = total;
     total -= 1;
     while (total >= 0)
     {
-        pose = find_pose(res_b , total);
-        bring_to_top(&res_b ,pose ,size, operations);
-        pa(&stack_a ,&res_b);
+        pose = find_pose((*s_b) , total);
+        bring_to_top(s_b ,pose ,size, operations);
+        pa(s_a ,s_b);
         count_operations_and_print("pa",operations);
         total--;
         size--;
     }
-	add_finish(s_a , stack_a);
+
 }

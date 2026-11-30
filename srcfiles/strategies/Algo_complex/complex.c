@@ -1,19 +1,18 @@
-#include <stdio.h>
 #include "hedear.h"
-static void push_b (t_stack **s_a , t_stack **s_b , int *x , t_oper operations)
+static void push_b (t_stack **s_a , t_stack **s_b , int *x , t_oper *operations)
 {
 	pb(s_a , s_b);
 		count_operations_and_print("pb",operations);
 	(*x)++;
 }
 
-static void rotate_a (t_stack **s_a,t_oper operations)
+static void rotate_a (t_stack **s_a,t_oper *operations)
 {
 	ra(s_a);
 	count_operations_and_print("ra",operations);
 }
 
-static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x,t_oper operations)
+static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x,t_oper *operations)
 {
 	while(*x > 0)
 	{
@@ -23,7 +22,7 @@ static void while_push_p2 (t_stack **s_a , t_stack **s_b , int *x,t_oper operati
 	}
 }
 
-void Algo_complex (t_stack **s_a , t_stack **s_b,t_oper operations)
+void Algo_complex (t_stack **s_a , t_stack **s_b,t_oper *operations)
 {
 	int call;
 	int i;

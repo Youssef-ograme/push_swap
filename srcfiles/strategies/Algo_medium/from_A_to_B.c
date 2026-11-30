@@ -7,38 +7,35 @@ static void	chunk_update(int *max, int *push, int som, int total)
 	if (total - 1 - *max < som)
 		*max = total - 1;
 }
-static void rotate_a (t_stack **s_a, t_oper operations)
+static void rotate_a (t_stack **s_a, t_oper *operations)
 {
 	ra(s_a);
 	count_operations_and_print("ra",operations);
 }
 
-t_stack	*res_from_stack_B(t_stack *list, t_stack **stack_b , int *tt , t_oper operations)
+void	res_from_stack_B(t_stack **list, t_stack **stack_b ,int *total, t_oper *operations)
 {
-	t_stack	*stack_a;
+    geve_index(list);
 	int		som;
 	int		max;
 	int		push;
-	int total;
 	
-	som = som_of_sqrt(list , &total);
-	*tt = total;
+	som = som_of_sqrt((*list) , total);
 	max = som - 1;
 	push = 0;
-	stack_a = add_rank(list);
-	while (stack_a)
+	 
+	while (*list)
 	{
-		if (stack_a->index <= max)
+		if ((*list)->index <= max)
 		{
-			pb(&stack_a, stack_b);
+			pb(list, stack_b);
 			count_operations_and_print("pb",operations);
 			push++;
 		}
 		else
-			rotate_a(&stack_a,operations);
+			rotate_a(list,operations);
 		if (push == som)
-			chunk_update(&max, &push, som, total);
+			chunk_update(&max, &push, som, *total);
 	}
-	return (*stack_b);
 }
 

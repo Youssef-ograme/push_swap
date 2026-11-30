@@ -1,26 +1,37 @@
 #include "hedear.h"
-int check_dup(int argc , char **argv)
+static int is_flag(char *arg)
 {
-    int arr[argc - 1];
+    return (ft_strcmp(arg, "--bench") == 0
+        || ft_strcmp(arg, "--adaptive") == 0
+        || ft_strcmp(arg, "--simple") == 0
+        || ft_strcmp(arg, "--medium") == 0
+        || ft_strcmp(arg, "--complex") == 0);
+}
+int check_dup(int argc, char **argv)
+{
+    int arr[argc];
+    int n;
     int i;
     int j;
-    
-    i = 0;
-    j = 1;
-    while(i < argc - 1)
-        arr[i++] = ft_atoi(argv[j++]);
-    i = 0;
-    j = 0;
-    while(i < argc - 1)
+
+    n = 0;
+    i = 1;
+    while (i < argc)
     {
-        j = i + 1;
-        while(j < argc - 1)
-        {
-            if(arr[i] == arr[j])
-                return -1;
-            j++;
-        }
+        if (!is_flag(argv[i]))
+            arr[n++] = ft_atoi(argv[i]);
         i++;
     }
-    return 1;
+    i = -1;
+    while (i++ < n)
+    {
+        j = i + 1;
+        while (j < n)
+        {
+            if (arr[i] == arr[j])
+                return (-1);
+            j++;
+        }
+    }
+    return (1);
 }

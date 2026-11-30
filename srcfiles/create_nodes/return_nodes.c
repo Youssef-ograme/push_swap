@@ -2,7 +2,6 @@
 t_stack *return_nodes(int argc , char **argv)
 {
     t_stack *res;
-    t_stack *node;
 
     res = NULL;
     int i;
@@ -19,9 +18,11 @@ t_stack *return_nodes(int argc , char **argv)
             i++;
         else if (ft_strcmp(argv[i], "--complex") == 0)
             i++;
-        node = ft_lstnew(ft_atoi(argv[i]));
-        ft_lstadd_back(&res , node);
-        i++;
+        else
+        {
+            ft_lstadd_back(&res , ft_lstnew(ft_atoi(argv[i])));
+            i++;
+        }
     }
     return res;
 } 
