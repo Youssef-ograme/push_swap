@@ -27,7 +27,7 @@ typedef struct s_oper
 	int total;
 } t_oper;
 // check_errors
-int check_dup(int nb , char **str);
+int has_dup(t_stack *a);
 int check(int nb , char **str);
 long ft_atoi(char *str);
 int is_intger(char *str);
@@ -38,6 +38,7 @@ t_stack	*ft_lstnew(int n);
 t_stack	*ft_lstlast(t_stack *lst);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
 t_stack *return_nodes(int argc , char **argv );
+char	**ft_split(char *s);
 
 
 // helper
@@ -53,6 +54,7 @@ void  sort_two(t_stack **head , t_oper *operations);
 void count_operations_and_print (char *str , t_oper *operations);
 void    check_arguments(t_stack **stack_a ,t_stack **stack_b , int argc , char **argv , t_oper *operations);
 int	ft_strcmp(const char *s1, const char *s2);
+int count_words(char *str);
 
 //operations
 void pa(t_stack **s_a , t_stack **s_b);
@@ -71,9 +73,6 @@ void ss(t_stack **s_a , t_stack **s_b);
 
 	// algo_complex
 void Algo_complex (t_stack **s_a , t_stack **s_b,t_oper *operations);
-int great_index(t_stack *s_a);
-int decimal_to_b(int nb);
-int call_f(int res);
 
 	// algo_medium
 void Algo_medium(t_stack **s_a , t_stack **s_b, t_oper *operations);
