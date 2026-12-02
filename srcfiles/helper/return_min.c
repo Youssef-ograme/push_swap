@@ -1,29 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   return_min.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:00:02 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/02 12:08:33 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "hedear.h"
 
-static int check_MIN (t_stack *S_a)
+static int	check_min(t_stack *s_a)
 {
-    t_stack *temp1;
-    temp1 = S_a;
-    
-    int MIN = temp1 -> nb;
-    while (temp1)
-    {
-        if (MIN > temp1 -> nb)
-            MIN = temp1 -> nb;  
-        temp1 = temp1 -> next;
-    }
-    return MIN;
+	t_stack		*temp1;
+	int			min;
+
+	temp1 = s_a;
+	min = temp1->nb;
+	while (temp1)
+	{
+		if (min > temp1->nb)
+			min = temp1->nb;
+		temp1 = temp1->next;
+	}
+	return (min);
 }
-t_stack *return_min(t_stack *head)
+
+t_stack	*return_min(t_stack *head)
 {
-    if (!head)
-        return NULL;  
-    int nb = check_MIN (head);
-    while (head)
-    {
-        if (head -> nb == nb)
-            return head;
-        head = head -> next;
-    }
-    return NULL;
+	int	nb;
+
+	if (!head)
+		return (NULL);
+	nb = check_min(head);
+	while (head)
+	{
+		if (head->nb == nb)
+			return (head);
+		head = head->next;
+	}
+	return (NULL);
 }

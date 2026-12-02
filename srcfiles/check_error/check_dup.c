@@ -1,18 +1,31 @@
-#include "hedear.h"
-int has_dup(t_stack *a)
-{
-    t_stack *b;
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_dup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 10:42:39 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/02 10:49:20 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-    while (a)
-    {
-        b = a->next;
-        while (b)
-        {
-            if (a->nb == b->nb)
-                return (1);
-            b = b->next;
-        }
-        a = a->next;
-    }
-    return (0);
+#include "hedear.h"
+
+int	has_dup(t_stack *a)
+{
+	t_stack	*b;
+
+	while (a)
+	{
+		b = a->next;
+		while (b)
+		{
+			if (a->nb == b->nb)
+				return (1);
+			b = b->next;
+		}
+		a = a->next;
+	}
+	return (0);
 }

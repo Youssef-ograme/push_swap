@@ -35,17 +35,22 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/helper/check_flages.c \
 		$(SRCF)/helper/ft_strcmp.c \
 		$(SRCF)/helper/print_bansh.c \
+		$(SRCF)/helper/ft_putchar_fd.c \
+		$(SRCF)/helper/ft_putnbr_fd.c \
 		$(SRCF)/strategies/Algo_simple/simple.c \
-		$(SRCF)/strategies/Algo_medium/from_A_to_B.c \
+		$(SRCF)/strategies/Algo_medium/from_a_to_b.c \
 		$(SRCF)/strategies/Algo_medium/medium.c\
 		$(SRCF)/strategies/Algo_medium/ft_sqrt_swap.c \
+		$(SRCF)/strategies/Algo_complex/helper_complex.c \
 		$(SRCF)/strategies/Algo_complex/complex.c \
 		$(SRCF)/create_nodes/ft_lstadd_back.c \
 		$(SRCF)/create_nodes/ft_lstnew.c \
 		$(SRCF)/create_nodes/ft_lstlast.c \
 		$(SRCF)/create_nodes/return_nodes.c \
+		$(SRCF)/create_nodes/ft_lstclear.c \
 		$(SRCF)/create_nodes/ft_split.c \
 		$(SRCF)/benchmark/bench.c \
+		$(SRCF)/benchmark/help_bench.c \
 		$(SRCF)/push_swap.c
 		 
 

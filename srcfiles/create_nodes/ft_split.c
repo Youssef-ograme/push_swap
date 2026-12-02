@@ -1,4 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 10:52:26 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/02 10:54:42 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "hedear.h"
+
 static char	*fill(char *s, int start, int end, int len)
 {
 	char	*res;
@@ -17,14 +30,15 @@ static char	*fill(char *s, int start, int end, int len)
 	res[i] = '\0';
 	return (res);
 }
-static void free_all(char **str , int j)
+
+static void	free_all(char **str, int j)
 {
-    while(j >= 0)
-    {
-        free(str[j]);
-        j--;
-    }
-    free(str);  
+	while (j >= 0)
+	{
+		free(str[j]);
+		j--;
+	}
+	free(str);
 }
 
 static char	**return_strs(char **str, char *s)
@@ -37,13 +51,13 @@ static char	**return_strs(char **str, char *s)
 	i = 0;
 	while (s[i])
 	{
-		while(s[i] && (s[i] == 32 || (s[i] >= 9 && s[i] <= 13)))
-            i++;
+		while (s[i] && (s[i] == 32 || (s[i] >= 9 && s[i] <= 13)))
+			i++;
 		if (s[i] == '\0')
 			break ;
 		start = i;
-		while(s[i] && (!(s[i] == 32 || (s[i] >= 9 && s[i] <= 13))))
-            i++;
+		while (s[i] && (!(s[i] == 32 || (s[i] >= 9 && s[i] <= 13))))
+			i++;
 		str[j] = fill(s, start, i - 1, i - start);
 		if (!str[j])
 		{
