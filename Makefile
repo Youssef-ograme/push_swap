@@ -1,11 +1,32 @@
-NAME = push_swap
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -rf
-
 SRCF = srcfiles
-INC = $(SRCF)/includes
-LIB = -I $(INC)
+SRCB = bonus
+
+SRCESB = $(SRCB)/create_nodes_b/ft_lstadd_back_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstnew_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstlast_bonus.c \
+		$(SRCB)/create_nodes_b/return_nodes_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstclear_bonus.c \
+		$(SRCB)/create_nodes_b/ft_split_bonus.c \
+		$(SRCB)/create_nodes_b/ft_atoi_bonus.c \
+		$(SRCB)/create_nodes_b/ft_strcmp_bonus.c \
+		$(SRCB)/create_nodes_b/count_words_bonus.c \
+		$(SRCB)/operation_b/pa_bonus.c \
+		$(SRCB)/operation_b/pb_bonus.c \
+		$(SRCB)/operation_b/ra_bonus.c \
+		$(SRCB)/operation_b/rb_bonus.c \
+		$(SRCB)/operation_b/rra_bonus.c \
+		$(SRCB)/operation_b/rrb_bonus.c \
+		$(SRCB)/operation_b/rr_bonus.c \
+		$(SRCB)/operation_b/rrr_bonus.c \
+		$(SRCB)/operation_b/sa_bonus.c \
+		$(SRCB)/operation_b/sb_bonus.c \
+		$(SRCB)/operation_b/ss_bonus.c \
+		$(SRCB)/helper/is_sorted_bonus.c \
+		$(SRCB)/read_op_bonus.c
+		
 
 SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/check_error/check_dup.c \
@@ -52,26 +73,38 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/benchmark/bench.c \
 		$(SRCF)/benchmark/help_bench.c \
 		$(SRCF)/push_swap.c
-		 
 
+ifdef PART_BONUS
+	NAME = checker
+	INC = $(SRCB)/includes_b
+	OBJECTS = $(SRCESB:.c=.o)
+	LIB = -I $(INC)
 
-
-OBJECTS = $(SRCES:.c=.o)
+else 
+	NAME = push_swap
+	INC = $(SRCF)/includes
+	OBJECTS = $(SRCES:.c=.o)
+	LIB = -I $(INC)
+endif
 
 all: $(NAME)
+
+bonus:
+	@$(MAKE) PART_BONUS=1
 
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) -o $(NAME)
 
-%.o:%.c $(INC)/hedear.h
+%.o:%.c $(INC)
 	$(CC) $(CFLAGS) $(LIB) -c $< -o $@
 
 clean:
-	$(RM) $(OBJECTS)
+	$(RM) $(SRCF)/*.o $(SRCF)/*/*.o $(SRCF)/*/*/*.o
+	$(RM) $(SRCB)/*.o $(SRCB)/*/*.o $(SRCB)/*/*/*.o
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) push_swap checker
 
-re: fclean all
+re: fclean all bonus
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
