@@ -1,4 +1,4 @@
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -rf
 SRCF = srcfiles
@@ -74,36 +74,36 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/benchmark/help_bench.c \
 		$(SRCF)/push_swap.c
 
-ifdef PART_BONUS
+ifdef BONUS
 	NAME = checker
 	INC = $(SRCB)/includes_b
-	OBJECTS = $(SRCESB:.c=.o)
 	LIB = -I $(INC)
-
+	SRC = $(SRCESB)
 else 
 	NAME = push_swap
 	INC = $(SRCF)/includes
-	OBJECTS = $(SRCES:.c=.o)
 	LIB = -I $(INC)
+	SRC = $(SRCES)
+	
 endif
 
+OBJECTS = $(SRC:.c=.o)
+
 all: $(NAME)
-
-bonus:
-	@$(MAKE) PART_BONUS=1
-
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) -o $(NAME)
 
 %.o:%.c $(INC)
 	$(CC) $(CFLAGS) $(LIB) -c $< -o $@
 
+bonus:
+	@$(MAKE) --no-print-directory BONUS=1
+
 clean:
-	$(RM) $(SRCF)/*.o $(SRCF)/*/*.o $(SRCF)/*/*/*.o
-	$(RM) $(SRCB)/*.o $(SRCB)/*/*.o $(SRCB)/*/*/*.o
+	@$(RM) $(SRCES:.c=.o) $(SRCESB:.c=.o)
 
 fclean: clean
-	$(RM) push_swap checker
+	@$(RM) push_swap checker
 
 re: fclean all bonus
 
