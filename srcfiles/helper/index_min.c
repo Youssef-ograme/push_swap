@@ -14,8 +14,8 @@
 
 int	index_min(t_stack *head)
 {
-	t_stack		*min_node;
-	int			index;
+	t_stack	*min_node;
+	int		index;
 
 	min_node = return_min(head);
 	index = 0;

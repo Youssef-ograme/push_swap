@@ -34,13 +34,20 @@ static void check_op(char *op, t_stack **stack_a, t_stack **stack_b)
         print_error();
 }
 
+<<<<<<< HEAD
+void read_operations (t_stack **stack_a , t_stack **stack_b)
+=======
 void read_operations (int ac , char **av , t_stack **stack_a , t_stack **stack_b)
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
 {
     char c;
     char res[4];
     int count;
 
+<<<<<<< HEAD
+=======
     *stack_a = return_nodes(ac , av);
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
     count = 0;
     while (read(0,&c,1) > 0)
     {
@@ -63,7 +70,19 @@ int main(int ac , char *av[])
 
     stack_a = NULL;
     stack_b = NULL;
+<<<<<<< HEAD
+    if (check(ac, av) == -1)
+	{
+		write(2, "Error\n", 6);
+		return (1);
+	}
+    stack_a = return_nodes(ac , av);
+     if (has_dup(stack_a))
+        print_error();
+    read_operations(&stack_a,&stack_b);
+=======
     read_operations(ac, av,&stack_a,&stack_b);
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
     res = is_sorted(stack_a);
     if (res == 1)
         write(2,"KO",2);

@@ -35,4 +35,10 @@ int	ft_strcmp(const char *s1, const char *s2);
 
 //helper
 int is_sorted(t_stack *list);
+<<<<<<< HEAD
+int	has_dup(t_stack *a);
+int	check(int argc, char **argv);
+int	is_intger(char *str);
+=======
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
 #endif

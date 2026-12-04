@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:28:07 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 12:44:59 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:31:34 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,20 +47,20 @@ void	algo_complex(t_stack **s_a, t_stack **s_b, t_oper *operations)
 	geve_index(s_a);
 	call = return_call((*s_a));
 	size = count_nodes(*s_a);
-	i = 0;
-	while (i < call)
+	i = -1;
+	while (++i < call)
 	{
 		x = 0;
-		j = 0;
-		while (j < size)
+		j = -1;
+		while (++j < size)
 		{
 			if (((((*s_a)->index) >> i) & 1) == 0)
 				push_b(s_a, s_b, &x, operations);
 			else
 				rotate_a(s_a, operations);
-			j++;
 		}
 		while_push_p2(s_a, s_b, &x, operations);
-		i++;
+		if (is_sorted_index(*s_a))
+			break ;
 	}
 }

@@ -14,9 +14,9 @@
 
 void	geve_index(t_stack **s_a)
 {
-	t_stack		*node1;
-	t_stack		*node2;
-	int			index;
+	t_stack	*node1;
+	t_stack	*node2;
+	int		index;
 
 	node1 = (*s_a);
 	while (node1)

@@ -14,10 +14,10 @@
 
 float	compute_disorder(t_stack *S_a)
 {
-	t_stack		*temp1;
-	t_stack		*temp2;
-	float		mistakes;
-	float		total_pairs;
+	t_stack	*temp1;
+	t_stack	*temp2;
+	float	mistakes;
+	float	total_pairs;
 
 	temp1 = S_a;
 	temp2 = S_a;

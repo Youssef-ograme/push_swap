@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:20:21 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 10:37:08 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:00:32 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	init_names(char **names, char **names2)
 	names[1] = "complex";
 	names[2] = "medium";
 	names[3] = "adaptive";
-	names2[0] = " / O(n2)\n";
+	names2[0] = " / O(n^2)\n";
 	names2[1] = " / O(n√n)\n";
 	names2[2] = " / O(n log n)\n";
 }
@@ -72,7 +72,7 @@ void	benchmark(int argc, char **argv, t_oper *operations, float disorder)
 	init_names(names, names2);
 	i = return_char(argc, argv);
 	strategy = names[i];
-	i = return_complexity(disorder);
+	i = return_complexity(disorder, argc, argv);
 	complexity = names2[i];
 	print_words("[bench] disorder:  ");
 	print_float(disorder);

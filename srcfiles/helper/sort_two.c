@@ -14,8 +14,8 @@
 
 void	sort_two(t_stack **head, t_oper *operations)
 {
-	t_stack		*start;
-	t_stack		*min;
+	t_stack	*start;
+	t_stack	*min;
 
 	min = return_min(*head);
 	start = (*head);

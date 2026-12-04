@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:52:32 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 11:55:28 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:18:15 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,10 @@ static void	add_list_in_back(t_stack **res, char **string, int count)
 	j = 0;
 	while (j < count)
 	{
-		ft_lstadd_back(res, ft_lstnew(ft_atoi(string[j])));
+		if (!is_flag(string[j]))
+		{
+			ft_lstadd_back(res, ft_lstnew(ft_atoi(string[j])));
+		}
 		j++;
 	}
 	free_split(string, count);

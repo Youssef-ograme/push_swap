@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:17:26 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 14:32:33 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:00:11 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ void				algo_complex(t_stack **s_a, t_stack **s_b,
 						t_oper *operations);
 int					return_call(t_stack *s_a);
 int					great_index(t_stack *s_a);
+int					is_sorted_index(t_stack *head);
 
 // algo_medium
 void				algo_medium(t_stack **s_a, t_stack **s_b,
@@ -105,11 +106,12 @@ void				algo_simple(t_stack **s_a, t_stack **s_b,
 // bench
 void				benchmark(int argc, char **argv, t_oper *operations,
 						float disorder);
-int					return_complexity(float disorder);
+int					return_complexity(float disorder, int argc, char **argv);
 void				print_words(char *str);
 int					chersh_b(int argc, char **argv, char *str);
 int					return_char(int argc, char **argv);
 
 // main
 int					main(int argc, char **argv);
+
 #endif

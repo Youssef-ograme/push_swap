@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:20:09 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 10:36:12 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:59:42 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,12 +45,20 @@ void	print_words(char *str)
 		write(2, str++, 1);
 }
 
-int	return_complexity(float disorder)
+int	return_complexity(float disorder, int argc, char **argv)
 {
-	if (disorder < 0.2)
-		return (0);
-	else if (disorder >= 0.2 && disorder < 0.5)
-		return (1);
+	int	index;
+
+	index = return_char(argc, argv);
+	if (index != 3)
+		return (index);
 	else
-		return (2);
+	{
+		if (disorder < 0.2)
+			return (0);
+		else if (disorder >= 0.2 && disorder < 0.5)
+			return (1);
+		else
+			return (2);
+	}
 }

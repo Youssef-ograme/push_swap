@@ -14,8 +14,8 @@
 
 static int	check_min(t_stack *s_a)
 {
-	t_stack		*temp1;
-	int			min;
+	t_stack	*temp1;
+	int		min;
 
 	temp1 = s_a;
 	min = temp1->nb;

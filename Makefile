@@ -25,8 +25,15 @@ SRCESB = $(SRCB)/create_nodes_b/ft_lstadd_back_bonus.c \
 		$(SRCB)/operation_b/sb_bonus.c \
 		$(SRCB)/operation_b/ss_bonus.c \
 		$(SRCB)/helper/is_sorted_bonus.c \
+<<<<<<< HEAD
+		$(SRCB)/helper/is_integer_bonus.c \
+		$(SRCB)/helper/has_dup_bonus.c \
+		$(SRCB)/helper/check_bonus.c \
+		$(SRCB)/read_op_bonus.c
+=======
 		$(SRCB)/read_op_bonus.c
 		
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
 
 SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/check_error/check_dup.c \
@@ -87,6 +94,22 @@ else
 	
 endif
 
+<<<<<<< HEAD
+ifdef BONUS
+	NAME = checker
+	INC = $(SRCB)/includes_b
+	LIB = -I $(INC)
+	SRC = $(SRCESB)
+else 
+	NAME = push_swap
+	INC = $(SRCF)/includes
+	LIB = -I $(INC)
+	SRC = $(SRCES)
+	
+endif
+
+=======
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
 OBJECTS = $(SRC:.c=.o)
 
 all: $(NAME)
@@ -100,11 +123,20 @@ bonus:
 	@$(MAKE) --no-print-directory BONUS=1
 
 clean:
+<<<<<<< HEAD
+	$(RM) $(SRCES:.c=.o) $(SRCESB:.c=.o)
+
+fclean: clean
+	$(RM) push_swap checker
+
+re: fclean all  
+=======
 	@$(RM) $(SRCES:.c=.o) $(SRCESB:.c=.o)
 
 fclean: clean
 	@$(RM) push_swap checker
 
 re: fclean all bonus
+>>>>>>> 79053a4b7e8d6b8ea433a10e6ffc1f7dcd0ab3ca
 
 .PHONY: all clean fclean re bonus

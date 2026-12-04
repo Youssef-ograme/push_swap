@@ -6,16 +6,27 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:40:18 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 12:45:49 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:09:02 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "hedear.h"
 
+int	is_sorted_index(t_stack *head)
+{
+	while (head && head->next)
+	{
+		if (head->index > head->next->index)
+			return (0);
+		head = head->next;
+	}
+	return (1);
+}
+
 int	great_index(t_stack *s_a)
 {
-	t_stack		*node1;
-	int			max;
+	t_stack	*node1;
+	int		max;
 
 	max = s_a->index;
 	node1 = s_a;
