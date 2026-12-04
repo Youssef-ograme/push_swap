@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:56:59 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 17:10:02 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:37:41 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	print_error(void)
 {
 	write(2, "Error\n", 6);
-	exit(1);
+	exit(-1);
 }
 
 static void	check_op(char *op, t_stack **stack_a, t_stack **stack_b)
@@ -75,10 +75,12 @@ int	main(int ac, char *av[])
 
 	stack_a = NULL;
 	stack_b = NULL;
+	if(ac == 1)
+		return 0;
 	if (check(ac, av) == -1)
 	{
 		write(2, "Error\n", 6);
-		return (1);
+		return (-1);
 	}
 	stack_a = return_nodes(ac, av);
 	if (has_dup(stack_a))
@@ -89,4 +91,5 @@ int	main(int ac, char *av[])
 		write(2, "KO", 2);
 	else
 		write(2, "OK", 2);
+	return 0;
 }
