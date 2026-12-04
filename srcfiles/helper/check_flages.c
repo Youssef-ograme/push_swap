@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:22:40 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 10:48:27 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:45:51 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,44 +47,6 @@ static void	check_algo_with_disorder(t_stack **stack_a, t_stack **stack_b,
 		algo_medium(stack_a, stack_b, operations);
 	else
 		algo_complex(stack_a, stack_b, operations);
-}
-
-static void	free_split(char **string, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		free(string[i]);
-		i++;
-	}
-	free(string);
-}
-
-static int	chersh(int argc, char **argv, char *str)
-{
-	int	i;
-	int count;
-	int	j;
-	char	**string;
-
-	i = 1;
-	while (i < argc)
-	{
-		count = count_words(argv[i]);
-		string = ft_split(argv[i]);
-		j = 0;
-		while (j < count)
-		{
-			if (ft_strcmp(string[j], str) == 0)
-				return 1;
-			j++;
-		}
-		i++;
-	}
-	free_split(string, count);
-	return (0);
 }
 
 static void	without_bansh(t_stack **stack_a, int argc, char **argv,

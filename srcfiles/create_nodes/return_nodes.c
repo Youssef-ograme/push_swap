@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:52:32 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 18:18:15 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:41:52 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,6 @@ static int	is_flag(char *arg)
 		|| ft_strcmp(arg, "--complex") == 0)
 		return (1);
 	return (0);
-}
-
-static void	free_split(char **string, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		free(string[i]);
-		i++;
-	}
-	free(string);
 }
 
 static void	add_list_in_back(t_stack **res, char **string, int count)

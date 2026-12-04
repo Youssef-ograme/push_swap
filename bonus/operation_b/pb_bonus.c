@@ -1,11 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pb_bonus.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:18:43 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/04 17:04:37 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "checker.h"
-void pb(t_stack **s_a , t_stack **s_b)
+
+void	pb(t_stack **s_a, t_stack **s_b)
 {
-    t_stack *temp;
-    if (!s_b || !s_a || !*s_a)
-        return;
-    temp = *s_a;
-    *(s_a) = (*s_a) -> next;
-    temp -> next = (*s_b);
-    *(s_b) = temp;
+	t_stack	*temp;
+
+	if (!s_b || !s_a || !*s_a)
+		return ;
+	temp = *s_a;
+	*(s_a) = (*s_a)->next;
+	temp->next = (*s_b);
+	*(s_b) = temp;
 }

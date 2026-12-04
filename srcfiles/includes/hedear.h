@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:17:26 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 11:00:11 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:48:05 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int					ft_strcmp(const char *s1, const char *s2);
 int					count_words(char *str);
 void				ft_putchar_fd(char c, int fd);
 void				ft_putnbr_fd(int n, int fd);
+int					chersh(int argc, char **argv, char *str);
+void				free_split(char **string, int count);
 
 // operations
 void				pa(t_stack **s_a, t_stack **s_b);
@@ -108,7 +110,6 @@ void				benchmark(int argc, char **argv, t_oper *operations,
 						float disorder);
 int					return_complexity(float disorder, int argc, char **argv);
 void				print_words(char *str);
-int					chersh_b(int argc, char **argv, char *str);
 int					return_char(int argc, char **argv);
 
 // main

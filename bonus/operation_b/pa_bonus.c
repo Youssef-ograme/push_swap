@@ -1,11 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pa_bonus.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:18:33 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/04 17:04:34 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "checker.h"
-void pa(t_stack **s_a , t_stack **s_b)
+
+void	pa(t_stack **s_a, t_stack **s_b)
 {
-    t_stack *temp;
-    if (!s_a || !s_b || !*s_b)
-        return;
-    temp = *s_b;
-    *(s_b) = (*s_b) -> next;
-    temp -> next = (*s_a);
-    *(s_a) = temp;
+	t_stack	*temp;
+
+	if (!s_a || !s_b || !*s_b)
+		return ;
+	temp = *s_b;
+	*(s_b) = (*s_b)->next;
+	temp->next = (*s_a);
+	*(s_a) = temp;
 }

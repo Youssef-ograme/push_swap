@@ -6,24 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:42:48 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 18:05:05 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:11:07 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "hedear.h"
-
-static void	free_split(char **string, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		free(string[i]);
-		i++;
-	}
-	free(string);
-}
 
 static int	is_flag(char *arg)
 {
@@ -58,5 +45,4 @@ int	check(int argc, char **argv)
 		free_split(string, count_words(argv[i]));
 	}
 	return (1);
-}// 932 1 "92 837" "--bench 923 932 823" --bench --bench
- 
+}
