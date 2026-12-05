@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:56:59 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 17:37:41 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:57:58 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,12 @@ static void	check_op(char *op, t_stack **stack_a, t_stack **stack_b)
 		print_error();
 }
 
-void	read_operations(int ac, char **av, t_stack **stack_a, t_stack **stack_b)
+static void	read_operations(t_stack **stack_a, t_stack **stack_b)
 {
 	char	c;
 	char	res[4];
 	int		count;
 
-	*stack_a = return_nodes(ac, av);
 	count = 0;
 	while (read(0, &c, 1) > 0)
 	{
@@ -69,27 +68,28 @@ void	read_operations(int ac, char **av, t_stack **stack_a, t_stack **stack_b)
 
 int	main(int ac, char *av[])
 {
-	t_stack		*stack_a;
-	t_stack		*stack_b;
-	int			res;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+	int		res;
 
 	stack_a = NULL;
 	stack_b = NULL;
-	if(ac == 1)
-		return 0;
+	if (ac == 1)
+		return (0);
 	if (check(ac, av) == -1)
-	{
-		write(2, "Error\n", 6);
-		return (-1);
-	}
-	stack_a = return_nodes(ac, av);
-	if (has_dup(stack_a))
 		print_error();
-	read_operations(ac, av, &stack_a, &stack_b);
+	stack_a = return_nodes(ac, av);
+	if (!stack_a || has_dup(stack_a))
+	{
+		ft_lstclear(&stack_a);
+		print_error();
+	}
+	read_operations(&stack_a, &stack_b);
 	res = is_sorted(stack_a);
 	if (res == 1)
 		write(2, "KO", 2);
 	else
 		write(2, "OK", 2);
-	return 0;
+	ft_lstclear(&stack_a);
+	return (0);
 }

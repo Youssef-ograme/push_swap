@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:28:12 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 17:35:14 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:44:12 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,10 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	if (!s_a || has_dup(s_a))
+	{
+		ft_lstclear(&s_a);
 		return (print_error());
+	}
 	check_arguments(&s_a, argc, argv, &operations);
 	ft_lstclear(&s_a);
 	return (0);
