@@ -57,15 +57,14 @@ void	algo_simple(t_stack **s_a, t_stack **s_b, t_oper *operations)
 	min_in_top(s_a, operations);
 	res = count_nodes(*s_a);
 	temp = res;
-	while (res != 3)
+	while (res != 1)
 	{
 		min_in_top(s_a, operations);
 		pb(s_a, s_b);
 		count_operations_and_print("pb", operations);
 		res = count_nodes(*s_a);
 	}
-	sort_three(s_a, operations);
-	while (temp > 3)
+	while (temp > 1)
 	{
 		pa(s_a, s_b);
 		count_operations_and_print("pa", operations);
