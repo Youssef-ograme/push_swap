@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:27:13 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 14:27:20 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/08 10:17:07 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static void	shift_all(t_stack **s_a, int index, int nb, t_oper *operations)
 {
@@ -56,15 +56,17 @@ void	algo_simple(t_stack **s_a, t_stack **s_b, t_oper *operations)
 
 	min_in_top(s_a, operations);
 	res = count_nodes(*s_a);
-	temp = res;
 	while (res != 1)
 	{
 		min_in_top(s_a, operations);
+		if (is_sorted((*s_a)) == 1)
+			break ;
 		pb(s_a, s_b);
 		count_operations_and_print("pb", operations);
 		res = count_nodes(*s_a);
 	}
-	while (temp > 1)
+	temp = count_nodes((*s_b));
+	while (temp >= 1)
 	{
 		pa(s_a, s_b);
 		count_operations_and_print("pa", operations);

@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:52:32 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 16:41:52 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static int	is_flag(char *arg)
 {

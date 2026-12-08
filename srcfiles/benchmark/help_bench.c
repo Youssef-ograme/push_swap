@@ -6,19 +6,19 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:20:09 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 16:45:40 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:16:30 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 int	return_char(int argc, char **argv)
 {
 	if (chersh(argc, argv, "--simple") == 1)
 		return (0);
-	else if (chersh(argc, argv, "--complex") == 1)
-		return (1);
 	else if (chersh(argc, argv, "--medium") == 1)
+		return (1);
+	else if (chersh(argc, argv, "--complex") == 1)
 		return (2);
 	else if (chersh(argc, argv, "--adaptive") == 1)
 		return (3);

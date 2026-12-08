@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:20:21 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 11:00:32 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:19:47 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static void	print_float(float res)
 {
@@ -36,8 +36,8 @@ static void	print_opes(char *op, int nb)
 static void	init_names(char **names, char **names2)
 {
 	names[0] = "simple";
-	names[1] = "complex";
-	names[2] = "medium";
+	names[1] = "medium";
+	names[2] = "complex";
 	names[3] = "adaptive";
 	names2[0] = " / O(n^2)\n";
 	names2[1] = " / O(n√n)\n";

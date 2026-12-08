@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:28:12 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/05 10:44:12 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static int	print_error(void)
 {
@@ -29,17 +29,17 @@ int	main(int argc, char **argv)
 		return (print_error());
 	operations = (t_oper){0};
 	s_a = return_nodes(argc, argv);
+	if (!s_a || has_dup(s_a))
+	{
+		ft_lstclear(&s_a);
+		return (print_error());
+	}
 	if (is_sorted(s_a) == 1)
 	{
 		if (chersh(argc, argv, "--bench") == 1)
 			benchmark(argc, argv, &operations, compute_disorder(s_a));
 		ft_lstclear(&s_a);
 		return (0);
-	}
-	if (!s_a || has_dup(s_a))
-	{
-		ft_lstclear(&s_a);
-		return (print_error());
 	}
 	check_arguments(&s_a, argc, argv, &operations);
 	ft_lstclear(&s_a);

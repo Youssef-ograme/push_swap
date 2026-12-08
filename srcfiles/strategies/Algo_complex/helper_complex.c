@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:40:18 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/03 11:09:02 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:09:47 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 int	is_sorted_index(t_stack *head)
 {

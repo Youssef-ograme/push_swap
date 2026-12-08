@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:28:07 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 16:31:34 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static void	push_b(t_stack **s_a, t_stack **s_b, int *x, t_oper *operations)
 {

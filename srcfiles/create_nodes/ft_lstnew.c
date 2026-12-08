@@ -6,11 +6,11 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:52:20 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 10:54:01 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 t_stack	*ft_lstnew(int n)
 {

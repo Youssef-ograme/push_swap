@@ -6,28 +6,20 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:22:40 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/04 16:45:51 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
-static int	return_nothing(t_stack **s_a, t_oper *operations)
+static int	return_nothing(int argc, char **argv, t_stack **s_a,
+		t_oper *operations)
 {
 	t_stack	*s_b;
 
 	s_b = NULL;
-	if (count_nodes(*s_a) == 2)
-	{
-		sort_two(s_a, operations);
-		return (1);
-	}
-	if (count_nodes(*s_a) == 3)
-	{
-		sort_three(s_a, operations);
-		return (1);
-	}
-	if (count_nodes(*s_a) == 4 || count_nodes(*s_a) == 5)
+	if (count_nodes(*s_a) <= 5 && chersh(argc, argv, "--complex") == 0
+		&& chersh(argc, argv, "--medium") == 0)
 	{
 		algo_simple(s_a, &s_b, operations);
 		return (1);
@@ -74,7 +66,7 @@ void	check_arguments(t_stack **stack_a, int argc, char **argv,
 	float	disorder;
 
 	disorder = compute_disorder((*stack_a));
-	res = return_nothing(stack_a, operations);
+	res = return_nothing(argc, argv, stack_a, operations);
 	if (res == 1)
 	{
 		if (chersh(argc, argv, "--bench") == 1)

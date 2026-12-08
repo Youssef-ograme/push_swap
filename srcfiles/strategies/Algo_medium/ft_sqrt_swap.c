@@ -6,20 +6,20 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:48:23 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/02 12:48:36 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:02:52 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "hedear.h"
+#include "push_swap.h"
 
 static int	ft_sqrt(int nb)
 {
-	int	i;
+	long	i;
 
-	i = 1;
-	while (i * i <= nb)
+	i = 0;
+	while (i * i < (long)nb)
 		i++;
-	return (i);
+	return ((int)i);
 }
 
 static void	total_numbers(t_stack *head, int *total)
