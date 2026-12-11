@@ -6,16 +6,18 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:56:59 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/05 10:57:58 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:44:24 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-static void	print_error(void)
+static void	print_error(t_stack **stack_a, t_stack **stack_b)
 {
+	ft_lstclear(stack_a);
+	ft_lstclear(stack_b);
 	write(2, "Error\n", 6);
-	exit(-1);
+	exit(1);
 }
 
 static void	check_op(char *op, t_stack **stack_a, t_stack **stack_b)
@@ -43,7 +45,7 @@ static void	check_op(char *op, t_stack **stack_a, t_stack **stack_b)
 	else if (ft_strcmp(op, "ss") == 0)
 		ss(stack_a, stack_b);
 	else
-		print_error();
+		print_error(stack_a, stack_b);
 }
 
 static void	read_operations(t_stack **stack_a, t_stack **stack_b)
@@ -55,6 +57,13 @@ static void	read_operations(t_stack **stack_a, t_stack **stack_b)
 	count = 0;
 	while (read(0, &c, 1) > 0)
 	{
+		if (count >= 4)
+		{
+			while (read(0, &c, 1) > 0 && c != '\n')
+			{
+			}
+			print_error(stack_a, stack_b);
+		}
 		if (c == '\n')
 		{
 			res[count] = '\0';
@@ -70,26 +79,22 @@ int	main(int ac, char *av[])
 {
 	t_stack	*stack_a;
 	t_stack	*stack_b;
-	int		res;
 
 	stack_a = NULL;
 	stack_b = NULL;
 	if (ac == 1)
 		return (0);
 	if (check(ac, av) == -1)
-		print_error();
+		print_error(&stack_a, &stack_b);
 	stack_a = return_nodes(ac, av);
 	if (!stack_a || has_dup(stack_a))
-	{
-		ft_lstclear(&stack_a);
-		print_error();
-	}
+		print_error(&stack_a, &stack_b);
 	read_operations(&stack_a, &stack_b);
-	res = is_sorted(stack_a);
-	if (res == 1)
-		write(2, "KO", 2);
+	if (is_sorted(stack_a) == 0 && !stack_b)
+		write(1, "OK\n", 3);
 	else
-		write(2, "OK", 2);
+		write(1, "KO\n", 3);
 	ft_lstclear(&stack_a);
+	ft_lstclear(&stack_b);
 	return (0);
 }

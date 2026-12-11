@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:42:48 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:49:10 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,16 @@ static int	is_flag(char *arg)
 		|| ft_strcmp(arg, "--complex") == 0);
 }
 
-static int	print_error_and_free(char **string, int size)
+static int	error_and_free(char **string, int size)
 {
-	free_split(string, size);
-	return (-1);
+	if (!string)
+		return (-1);
+	if (!string[0])
+	{
+		free_split(string, size);
+		return (-1);
+	}
+	return (0);
 }
 
 int	check(int argc, char **argv)
@@ -38,7 +44,7 @@ int	check(int argc, char **argv)
 	{
 		string = ft_split(argv[i]);
 		if (!string || !string[0])
-			return (print_error_and_free(string, count_words(argv[i])));
+			return (error_and_free(string, count_words(argv[i])));
 		j = -1;
 		while (++j < count_words(argv[i]))
 		{

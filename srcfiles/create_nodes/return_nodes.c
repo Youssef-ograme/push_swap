@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:52:32 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:20:10 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,28 +21,48 @@ static int	is_flag(char *arg)
 	return (0);
 }
 
-static void	add_list_in_back(t_stack **res, char **string, int count)
+static int	add_list_in_back(t_stack **res, char **string, int count)
 {
-	int	j;
+	t_stack	*node;
+	int		j;
 
 	j = 0;
 	while (j < count)
 	{
 		if (!is_flag(string[j]))
 		{
-			ft_lstadd_back(res, ft_lstnew(ft_atoi(string[j])));
+			node = ft_lstnew(ft_atoi(string[j]));
+			if (!node)
+				return (0);
+			ft_lstadd_back(res, node);
 		}
 		j++;
 	}
 	free_split(string, count);
+	return (1);
+}
+
+static int	add_arg_to_list(t_stack **res, char *arg)
+{
+	char	**string;
+	int		count;
+
+	count = count_words(arg);
+	string = ft_split(arg);
+	if (!string)
+		return (0);
+	if (!add_list_in_back(res, string, count))
+	{
+		free_split(string, count);
+		return (0);
+	}
+	return (1);
 }
 
 t_stack	*return_nodes(int argc, char **argv)
 {
 	t_stack	*res;
-	int		count;
 	int		i;
-	char	**string;
 
 	res = NULL;
 	i = 1;
@@ -50,14 +70,11 @@ t_stack	*return_nodes(int argc, char **argv)
 	{
 		if (!is_flag(argv[i]))
 		{
-			count = count_words(argv[i]);
-			string = ft_split(argv[i]);
-			if (!string)
+			if (!add_arg_to_list(&res, argv[i]))
 			{
 				ft_lstclear(&res);
 				return (NULL);
 			}
-			add_list_in_back(&res, string, count);
 		}
 		i++;
 	}

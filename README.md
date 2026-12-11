@@ -6,7 +6,7 @@
 
 **Push_swap** is a sorting algorithm project from the 42 curriculum. The goal is to sort a stack of integers using a limited set of operations and two stacks: Stack A and Stack B.
 
-The program receives a list of integers as arguments and outputs a sequence of instructions that sorts the numbers in ascending order.
+The Program receives a list of integers as arguments and outputs a sequence of instructions that sorts the numbers in ascending order.
 
 Only the following operations are allowed:
 

@@ -6,7 +6,7 @@
 /*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:58:31 by abdait-o          #+#    #+#             */
-/*   Updated: 2026/12/07 13:49:25 by abdait-o         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:11:39 by abdait-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	free_split(char **string, int count)
 {
 	int	i;
 
+	if (!string)
+		return ;
 	i = 0;
 	while (i < count)
 	{

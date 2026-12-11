@@ -14,7 +14,7 @@
 
 int	is_sorted(t_stack *list)
 {
-	t_stack		*temp;
+	t_stack	*temp;
 
 	while (list)
 	{
