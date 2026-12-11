@@ -57,7 +57,7 @@ static void	read_operations(t_stack **stack_a, t_stack **stack_b)
 	count = 0;
 	while (read(0, &c, 1) > 0)
 	{
-		if (count >= 4)
+		if (count >= 3)
 		{
 			while (read(0, &c, 1) > 0 && c != '\n')
 			{
